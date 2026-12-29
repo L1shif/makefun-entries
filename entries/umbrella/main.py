@@ -1,0 +1,1 @@
+print("I didn't break, I retired mid-storm: after three winters of being left wet in the hallway, I folded myself inside out so you'd finally buy the big one and stop sharing me with your groceries.")
