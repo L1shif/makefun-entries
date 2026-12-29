@@ -55,6 +55,11 @@ rect(140, 110, 310, 240, (196, 220, 228))
 circle(255, 155, 30, (250, 205, 90))
 tri((140, 240), (215, 160), (290, 240), (110, 160, 120))
 
+# rug under the sofa, for depth (and one more place the fur ended up)
+ellipse(430, 872, 360, 62, (150, 84, 74))
+ellipse(430, 868, 330, 52, (168, 98, 84))
+ellipse(430, 866, 280, 40, (150, 84, 74))
+
 # sofa body
 SOFA = (38, 128, 128); DARK = (28, 100, 102); LIGHT = (62, 152, 150)
 rect(90, 430, 700, 760, DARK)                 # back
@@ -106,6 +111,12 @@ for i in range(4):
 for _ in range(60):
     x = random.randint(320, 500); y = random.randint(825, 895)
     line(x, y, x + random.randint(-8, 8), y + 5, FUR, 2)
+
+# a trail of dusty paw prints leads from the sofa straight to the suspect
+for cx, cy in [(560, 905), (640, 928), (720, 905), (792, 922)]:
+    ellipse(cx, cy, 13, 9, (140, 100, 66))
+    for dx in (-13, -4, 5, 13):
+        ellipse(cx + dx, cy - 13, 4, 6, (140, 100, 66))
 
 # THE CAT: sitting beside sofa, halo of innocence
 CAT = (242, 152, 58); CREAM = (252, 230, 200); STRIPE = (205, 110, 38)
