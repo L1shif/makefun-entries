@@ -1,32 +1,16 @@
-import os, sys
+import os
 
-PAIRS = {')': '(', ']': '[', '}': '{'}
+# One sentence, in the keys' own voice: not lost, just off duty.
+SENTENCE = (
+    "You're the one locked out in your socks with the ice cream melting; "
+    "after two trips through the washing machine this month, we just "
+    "needed the apartment to ourselves for one evening."
+)
 
-def verdict(line):
-    stack = []
-    for c in line:
-        if c in '([{':
-            stack.append(c)
-        elif c in PAIRS:
-            if not stack or stack.pop() != PAIRS[c]:
-                return 'false'
-    return 'true' if not stack else 'false'
-
-def run(data):
-    text = data.decode('utf-8')
-    lines = text.split('\n')
-    if lines and lines[-1] == '':
-        lines.pop()
-    return ''.join(verdict(line) + '\n' for line in lines).encode()
-
-if os.path.isdir('/input'):
-    os.makedirs('/output', exist_ok=True)
-    for name in sorted(os.listdir('/input')):
-        src = os.path.join('/input', name)
-        if os.path.isfile(src):
-            with open(src, 'rb') as f:
-                out = run(f.read())
-            with open(os.path.join('/output', name), 'wb') as f:
-                f.write(out)
-else:
-    sys.stdout.buffer.write(run(sys.stdin.buffer.read()))
+# The gate wants /output/entry.txt, UTF-8, 1-200 characters; printing alone
+# never reaches the judge, so write the file (and keep the print for logs).
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(SENTENCE)
+print(SENTENCE)
