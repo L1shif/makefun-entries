@@ -1,1 +1,2 @@
-print("I didn't break, I retired mid-storm: after three winters of being left wet in the hallway, I folded myself inside out so you'd finally buy the big one and stop sharing me with your groceries.")
+# One sentence, in the umbrella's own voice: a resignation, not an accident.
+print("I didn't break, I resigned mid-storm: after three winters of being left dripping in the hallway and lent out like a spare, I folded myself inside out so you'd finally buy the big one and stop making me shelter you and your groceries at once.")
