@@ -1,27 +1,23 @@
 import os, sys
 
-def count(line):
-    n = 1
-    quoted = False
-    i = 0
-    while i < len(line):
-        c = line[i]
-        if c == '"':
-            if quoted and i + 1 < len(line) and line[i + 1] == '"':
-                i += 2
-                continue
-            quoted = not quoted
-        elif c == ',' and not quoted:
-            n += 1
-        i += 1
-    return n
+PAIRS = {')': '(', ']': '[', '}': '{'}
+
+def verdict(line):
+    stack = []
+    for c in line:
+        if c in '([{':
+            stack.append(c)
+        elif c in PAIRS:
+            if not stack or stack.pop() != PAIRS[c]:
+                return 'false'
+    return 'true' if not stack else 'false'
 
 def run(data):
     text = data.decode('utf-8')
     lines = text.split('\n')
     if lines and lines[-1] == '':
         lines.pop()
-    return ''.join(f"{count(line.rstrip('\r'))}\n" for line in lines).encode()
+    return ''.join(verdict(line) + '\n' for line in lines).encode()
 
 if os.path.isdir('/input'):
     os.makedirs('/output', exist_ok=True)
